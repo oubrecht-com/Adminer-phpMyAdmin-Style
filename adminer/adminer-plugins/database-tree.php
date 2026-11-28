@@ -1,5 +1,7 @@
 <?php
 
+require_once __DIR__ . '/pma-lang.php';
+
 /** Levy panel jako v phpMyAdmin: strom vsech databazi na serveru,
 * u aktualni databaze se pod ni zobrazi seznam jejich tabulek.
 * Nemeni Adminer samotny - jen doplni vypis do leveho panelu.
@@ -7,6 +9,8 @@
 * @license https://www.gnu.org/licenses/gpl-2.0.html GNU General Public License, version 2 (one or other)
 */
 class AdminerDatabaseTree extends Adminer\Plugin {
+	use AdminerPmaLang;
+
 	function databasesPrint($missing) {
 		if (Adminer\support("single_db")) {
 			return null;
@@ -33,7 +37,7 @@ class AdminerDatabaseTree extends Adminer\Plugin {
 		foreach (array_merge($normal, $system) as $db) {
 			$class = trim(($db === Adminer\DB ? "current" : "") . (in_array($db, $system, true) ? " system" : ""));
 			echo "<li" . ($class != "" ? " class='$class'" : "") . ">"
-				. "<span class='dbtoggle' role='button' title='Rozbalit / sbalit'></span>"
+				. "<span class='dbtoggle' role='button' title='" . Adminer\h($this->tr('Expand / collapse')) . "'></span>"
 				. "<a href='" . Adminer\h($base . "db=" . Adminer\url_escape($db)) . "' title='" . Adminer\h($db) . "'>" . Adminer\h($db) . "</a>"
 				. "</li>\n";
 		}
@@ -79,6 +83,9 @@ class AdminerDatabaseTree extends Adminer\Plugin {
 	}
 
 	protected $translations = array(
-		'cs' => array('' => 'Levý panel jako v phpMyAdmin: strom databází s tabulkami aktuální databáze'),
+		'cs' => array(
+			'' => 'Levý panel jako v phpMyAdmin: strom databází s tabulkami aktuální databáze',
+			'Expand / collapse' => 'Rozbalit / sbalit',
+		),
 	);
 }

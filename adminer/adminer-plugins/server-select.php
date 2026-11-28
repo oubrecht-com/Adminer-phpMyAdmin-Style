@@ -1,5 +1,7 @@
 <?php
 
+require_once __DIR__ . '/pma-lang.php';
+
 /** Vyber "Aktualni server" v levem panelu jako v phpMyAdmin.
 * Seznam serveru bere z pluginu AdminerLoginServers (adminer-plugins.php).
 * Na server, kde uz jste prihlaseni, prepne rovnou; jinak otevre prihlaseni s predvybranym serverem.
@@ -7,6 +9,8 @@
 * @license https://www.gnu.org/licenses/gpl-2.0.html GNU General Public License, version 2 (one or other)
 */
 class AdminerServerSelect extends Adminer\Plugin {
+	use AdminerPmaLang;
+
 	function databasesPrint($missing) {
 		$servers = $this->loginServers();
 		if (!$servers) {
@@ -15,7 +19,7 @@ class AdminerServerSelect extends Adminer\Plugin {
 		$base = preg_replace('~\?.*~', '', Adminer\relative_uri());
 		$pwds = (array) $_SESSION["pwds"];
 
-		echo "<div id='serverselect'><label for='serverselect-select'>Aktuální server:</label>"
+		echo "<div id='serverselect'><label for='serverselect-select'>" . Adminer\h($this->tr('Current server')) . ":</label>"
 			. "<select id='serverselect-select'>\n";
 		foreach ($servers as $name => $server) {
 			$driver = $server["driver"];
@@ -30,7 +34,7 @@ class AdminerServerSelect extends Adminer\Plugin {
 			}
 			$selected = ($driver == Adminer\DRIVER && (string) $name === Adminer\SERVER);
 			echo "<option value='" . Adminer\h($url) . "'" . ($selected ? " selected" : "")
-				. " title='" . ($loggedIn ? "Přihlášeno" : "Vyžaduje přihlášení") . "'>"
+				. " title='" . Adminer\h($this->tr($loggedIn ? 'Logged in' : 'Login required')) . "'>"
 				. Adminer\h($name) . "</option>\n";
 		}
 		echo "</select></div>\n";
@@ -64,6 +68,11 @@ class AdminerServerSelect extends Adminer\Plugin {
 	}
 
 	protected $translations = array(
-		'cs' => array('' => 'Výběr „Aktuální server“ v levém panelu jako v phpMyAdmin'),
+		'cs' => array(
+			'' => 'Výběr „Aktuální server“ v levém panelu jako v phpMyAdmin',
+			'Current server' => 'Aktuální server',
+			'Logged in' => 'Přihlášeno',
+			'Login required' => 'Vyžaduje přihlášení',
+		),
 	);
 }

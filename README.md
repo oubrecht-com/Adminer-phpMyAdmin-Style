@@ -10,16 +10,16 @@ A set of plugins and a stylesheet that give [Adminer](https://www.adminer.org/) 
 
 | | |
 |---|---|
-| Included Adminer version | **6.3.0** |
-| Tested with | Adminer **6.3.0**, MariaDB and MS SQL |
+| Included Adminer version | **6.3.1** (multi-language) |
+| Tested with | Adminer **6.3.1**, MariaDB and MS SQL |
 
-The bundled `adminer.php` is the **original, unmodified** Adminer 6.3.0 from [adminer.org](https://www.adminer.org/). All changes are made only through plugins and `adminer.css`, so you can update Adminer by replacing `adminer.php` with a newer version. A newer version has not been tested and the stylesheet may need small adjustments.
+The bundled `adminer.php` is the **original, unmodified** Adminer 6.3.1 (multi-language version) from [adminer.org](https://www.adminer.org/). All changes are made only through plugins and `adminer.css`, so you can update Adminer by replacing `adminer.php` with a newer version. A newer version has not been tested and the stylesheet may need small adjustments.
 
 ## Repository structure
 
 ```
 adminer/
-├── adminer.php              original Adminer 6.3.0 (unmodified)
+├── adminer.php              original Adminer 6.3.1 (unmodified)
 ├── adminer.css              phpMyAdmin-like theme (light mode only)
 ├── adminer-plugins.php      plugin configuration (EXAMPLE server list)
 └── adminer-plugins/         plugins (loaded automatically)
@@ -40,8 +40,9 @@ README.md
 | `AdminerNavIcons` | `nav-icons.php` | Row of icons under the logo: Home, Log out, Adminer help, SQL documentation (by server type – MySQL, MariaDB, MS SQL, PostgreSQL, SQLite, Oracle), Server variables and Reload. |
 | `AdminerLogoHome` | `logo-home.php` | The logo links to the home page of this Adminer (current server, or the login page) instead of adminer.org. |
 | `AdminerBreadcrumbConfirm` | `breadcrumb-confirm.php` | The first link in the top breadcrumb (server type, e.g. "MariaDB") logs you out after confirmation, like the Log out button. |
+| `AdminerTopLinks` | `top-links.php` | Adds the links from the left panel (SQL command, Import, Export, Create table) to the start of the tab bar at the top of the page, like phpMyAdmin. Creates the bar on pages that do not have one. |
 
-> The user interface texts of the plugins are in Czech.
+> **Translations:** the plugins use texts from Adminer itself (`adminer.php`) in the current language whenever Adminer has the same text (e.g. Logout, Refresh, Variables). Texts that Adminer does not have fall back to Czech. The shared helper is in `adminer-plugins/pma-lang.php`. It only reads Adminer's dictionary and does not change `adminer.php`. Other languages can be added to the `$translations` array of each plugin (key = English text). With a single-language build of Adminer (e.g. Czech only) there is no dictionary to read, so all plugin texts are shown in Czech.
 
 ## Installation
 
@@ -92,16 +93,16 @@ Sada pluginů a stylů, které dávají [Admineru](https://www.adminer.org/) vzh
 
 | | |
 |---|---|
-| Přiložená verze Admineru | **6.3.0** |
-| Testováno na | Adminer **6.3.0**, MariaDB a MS SQL |
+| Přiložená verze Admineru | **6.3.1** (vícejazyčná) |
+| Testováno na | Adminer **6.3.1**, MariaDB a MS SQL |
 
-Přiložený `adminer.php` je **originální, neupravený** Adminer 6.3.0 z [adminer.org](https://www.adminer.org/). Všechny změny jsou řešeny pouze pluginy a souborem `adminer.css`, takže Adminer lze aktualizovat prostou výměnou `adminer.php` za novější verzi. Novější verze nebyly testovány a styly mohou vyžadovat drobné úpravy.
+Přiložený `adminer.php` je **originální, neupravený** Adminer 6.3.1 (vícejazyčná verze) z [adminer.org](https://www.adminer.org/). Všechny změny jsou řešeny pouze pluginy a souborem `adminer.css`, takže Adminer lze aktualizovat prostou výměnou `adminer.php` za novější verzi. Novější verze nebyly testovány a styly mohou vyžadovat drobné úpravy.
 
 ## Struktura repozitáře
 
 ```
 adminer/
-├── adminer.php              originální Adminer 6.3.0 (neupravený)
+├── adminer.php              originální Adminer 6.3.1 (neupravený)
 ├── adminer.css              vzhled jako phpMyAdmin (pouze světlý režim)
 ├── adminer-plugins.php      konfigurace pluginů (UKÁZKOVÝ seznam serverů)
 └── adminer-plugins/         pluginy (načítají se automaticky)
@@ -122,8 +123,9 @@ README.md
 | `AdminerNavIcons` | `nav-icons.php` | Řada ikon pod logem: Domů, Odhlásit, Nápověda k Admineru, Dokumentace SQL (podle typu serveru – MySQL, MariaDB, MS SQL, PostgreSQL, SQLite, Oracle), Proměnné serveru a Aktualizovat. |
 | `AdminerLogoHome` | `logo-home.php` | Logo vede na úvodní stránku tohoto Admineru (aktuální server, případně přihlášení) místo na adminer.org. |
 | `AdminerBreadcrumbConfirm` | `breadcrumb-confirm.php` | První odkaz v horní navigaci (typ serveru, např. „MariaDB“) po potvrzení odhlásí – stejně jako tlačítko Odhlásit. |
+| `AdminerTopLinks` | `top-links.php` | Přidá odkazy z levého panelu (SQL příkaz, Import, Export, Vytvořit tabulku) na začátek horní lišty záložek stránky, jako v phpMyAdmin. Na stránkách, kde lišta není, ji vytvoří. |
 
-> Texty v uživatelském rozhraní pluginů jsou česky.
+> **Překlady:** pluginy berou texty z Admineru samotného (`adminer.php`) v aktuálním jazyce, pokud tam stejný text je (např. Odhlásit, Obnovit, Proměnné). Texty, které Adminer nemá, se zobrazí česky. Společná funkce je v `adminer-plugins/pma-lang.php`. Slovník Admineru jen čte a `adminer.php` nemění. Další jazyky lze doplnit do pole `$translations` v jednotlivých pluginech (klíč = anglický text). S jednojazyčnou verzí Admineru (např. jen českou) není z čeho texty brát, takže všechny texty pluginů budou česky.
 
 ## Instalace
 
