@@ -35,7 +35,7 @@ README.md
 | Plugin | File | Description |
 |---|---|---|
 | `AdminerLoginServers` | `login-servers.php` | Shows a fixed list of servers in the login form instead of a free-text field. **Modified version of the original Adminer plugin [login-servers](https://github.com/vrana/adminer/blob/master/plugins/login-servers.php)** by Jakub Vrána. |
-| `AdminerServerSelect` | `server-select.php` | "Current server" drop-down in the left panel, similar to phpMyAdmin. Takes the server list from `AdminerLoginServers`. Switches directly to servers you are already logged in to, otherwise opens the login form with the server preselected. |
+| `AdminerServerSelect` | `server-select.php` | "Server" drop-down in the left panel, similar to phpMyAdmin. Takes the server list from `AdminerLoginServers`. Switches directly to servers you are already logged in to, otherwise opens the login form with the server preselected. |
 | `AdminerDatabaseTree` | `database-tree.php` | Left panel similar to phpMyAdmin: a tree of all databases on the server, with the tables of the current database shown below it. Databases can be expanded/collapsed, system databases are listed last. |
 | `AdminerNavIcons` | `nav-icons.php` | Row of icons under the logo: Home, Log out, Adminer help, SQL documentation (by server type – MySQL, MariaDB, MS SQL, PostgreSQL, SQLite, Oracle), Server variables and Reload. |
 | `AdminerLogoHome` | `logo-home.php` | The logo links to the home page of this Adminer (current server, or the login page) instead of adminer.org. |
@@ -118,7 +118,7 @@ README.md
 | Plugin | Soubor | Popis |
 |---|---|---|
 | `AdminerLoginServers` | `login-servers.php` | V přihlašovacím formuláři zobrazí pevný seznam serverů místo textového pole. **Upravená verze originálního pluginu Admineru [login-servers](https://github.com/vrana/adminer/blob/master/plugins/login-servers.php)** od Jakuba Vrány. |
-| `AdminerServerSelect` | `server-select.php` | Výběr „Aktuální server“ v levém panelu, podobně jako v phpMyAdminu. Seznam serverů bere z pluginu `AdminerLoginServers`. Na server, kde už jste přihlášeni, přepne rovnou, jinak otevře přihlášení s předvybraným serverem. |
+| `AdminerServerSelect` | `server-select.php` | Výběr „Server“ v levém panelu, podobně jako v phpMyAdminu. Seznam serverů bere z pluginu `AdminerLoginServers`. Na server, kde už jste přihlášeni, přepne rovnou, jinak otevře přihlášení s předvybraným serverem. |
 | `AdminerDatabaseTree` | `database-tree.php` | Levý panel podobný phpMyAdminu: strom všech databází na serveru, pod aktuální databází se zobrazí její tabulky. Databáze lze rozbalit/sbalit, systémové databáze jsou na konci. |
 | `AdminerNavIcons` | `nav-icons.php` | Řada ikon pod logem: Domů, Odhlásit, Nápověda k Admineru, Dokumentace SQL (podle typu serveru – MySQL, MariaDB, MS SQL, PostgreSQL, SQLite, Oracle), Proměnné serveru a Aktualizovat. |
 | `AdminerLogoHome` | `logo-home.php` | Logo vede na úvodní stránku tohoto Admineru (aktuální server, případně přihlášení) místo na adminer.org. |
