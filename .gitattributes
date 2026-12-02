@@ -1,0 +1,5 @@
+# adminer.php obsahuje komprimovana data (preklady, CSS, JS, obrazky) primo v retezcich.
+# Prevod koncu radku LF -> CRLF je poskodi, proto se soubor bere jako binarni.
+adminer/adminer.php -text
+# ostatni soubory vzdy s LF
+* text=auto eol=lf

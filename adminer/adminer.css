@@ -402,33 +402,31 @@ body:has(input[name="auth[password]"]) {
 	align-items: center;
 	padding: 2em 1em 3em;
 }
-body:has(input[name="auth[password]"]) #foot {
-	order: -1;
-	display: block;
-	position: static;
+/* #foot, #menu a #content nevytvari vlastni boxy - jejich potomci jsou primo polozky flexu,
+   takze jde poradi urcit pres order: logo, nadpis, vyber jazyka, hlasky, formular */
+body:has(input[name="auth[password]"]) #foot,
+body:has(input[name="auth[password]"]) #menu,
+body:has(input[name="auth[password]"]) #content { display: contents; }
+body:has(input[name="auth[password]"]) #menu > h1 { order: 1; }
+body:has(input[name="auth[password]"]) #content > h2 { order: 2; }
+body:has(input[name="auth[password]"]) #menu > form:has(#lang) { order: 3; }
+body:has(input[name="auth[password]"]) #content > :not(h2) { order: 4; }
+body:has(input[name="auth[password]"]) #content > :not(h2),
+body:has(input[name="auth[password]"]) #menu > form:has(#lang) {
+	box-sizing: border-box;
 	width: 100%;
 	max-width: 32em;
 }
-body:has(input[name="auth[password]"]) #menu {
-	position: static;
-	width: auto;
-	min-width: 0;
-	margin: 0;
-	overflow: visible;
-	background: none;
-	border: 0;
-	box-shadow: none;
-}
-body:has(input[name="auth[password]"]) #menu h1 { border: 0; font-size: 260%; padding: .2em 0 0; }
+body:has(input[name="auth[password]"]) #menu h1 { border: 0; font-size: 260%; padding: .2em 0 0; margin: 0; background: none; }
 body:has(input[name="auth[password]"]) #logo { width: 56px; height: 56px; }
 body:has(input[name="auth[password]"]) #logins { display: none; }
 body:has(input[name="auth[password]"]) #menuopen { display: none; }
-
-body:has(input[name="auth[password]"]) #content {
-	margin: 0;
+body:has(input[name="auth[password]"]) #lang {
+	position: static;
+	margin: 0 0 1.2em;
 	padding: 0;
-	width: 100%;
-	max-width: 32em;
+	text-align: center;
+	line-height: normal;
 }
 body:has(input[name="auth[password]"]) h2 {
 	font-size: 0;
@@ -504,3 +502,31 @@ body:has(input[name="auth[password]"]) #content form[method="post"] > p input[ty
 	padding: 4px 14px;
 	margin: 0;
 }
+
+/* =====================================================================
+   Uprava policka ve vypisu dat (plugin double-click.php):
+   male tlacitko pro ulozeni (zelene) a zruseni (cervene) vedle policka
+   ===================================================================== */
+#table td .dblclick-button {
+	display: inline-block;
+	width: 20px;
+	height: 20px;
+	margin: 0 0 0 3px;
+	padding: 0;
+	border: 1px solid;
+	border-radius: 3px;
+	font-size: 12px;
+	line-height: 18px;
+	text-align: center;
+	vertical-align: middle;
+	color: #fff;
+	background: none;
+	box-shadow: none;
+	text-shadow: none;
+	cursor: pointer;
+}
+#table td textarea ~ .dblclick-button { vertical-align: top; }
+#table td .dblclick-save { background-color: #3c9a3c; border-color: #2e7d2e; }
+#table td .dblclick-save:hover { background-color: #2e7d2e; }
+#table td .dblclick-cancel { background-color: #d9534f; border-color: #b52b27; }
+#table td .dblclick-cancel:hover { background-color: #b52b27; }
